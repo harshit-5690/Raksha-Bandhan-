@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Basic Setup */
+        :root {
+            --primary-neon: #ff00ff;
+            --secondary-neon: #00ffff;
+            --tertiary-neon: #39ff14;
+            --dark-bg: #0d0221;
+            --glow-blur: 15px;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--dark-bg);
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+        }
+
+        /* Full-screen container */
+        .fullscreen-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            max-width: 90%;
+        }
+
+        /* Animated Title */
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin: 0;
+            color: var(--primary-neon);
+            animation: pulsate-glow 2.5s ease-in-out infinite;
+            text-shadow: 
+                0 0 5px var(--primary-neon),
+                0 0 10px var(--primary-neon),
+                0 0 var(--glow-blur) var(--primary-neon),
+                0 0 20px #fff,
+                0 0 30px var(--primary-neon);
+        }
+
+        /* Rakhi GIF Styling */
+        .rakhi-gif {
+            width: clamp(120px, 30vw, 180px);
+            height: auto;
+            border-radius: 50%;
+            border: 3px solid var(--secondary-neon);
+            box-shadow: 
+                0 0 5px var(--secondary-neon),
+                0 0 10px var(--secondary-neon),
+                0 0 var(--glow-blur) var(--secondary-neon),
+                inset 0 0 10px var(--secondary-neon);
+            animation: spin-glow 10s linear infinite;
+        }
+        
+        /* Message Text */
+        .message {
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            max-width: 600px;
+            line-height: 1.6;
+            color: #e0e0e0;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Audio Player Button */
+        .audio-control {
+            background: transparent;
+            border: 2px solid var(--tertiary-neon);
+            color: var(--tertiary-neon);
+            font-size: 24px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px var(--tertiary-neon), 0 0 10px var(--tertiary-neon);
+        }
+
+        .audio-control:hover, .audio-control.playing {
+            background-color: var(--tertiary-neon);
+            color: var(--dark-bg);
+            box-shadow: 0 0 10px var(--tertiary-neon), 0 0 20px var(--tertiary-neon), 0 0 30px var(--tertiary-neon);
+            transform: scale(1.1);
+        }
+
+        /* Premium Background Animation */
+        .particle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: var(--primary-neon);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 20s infinite linear;
+        }
+
+        .particle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%);
+            transform: scale(1.5);
+        }
+        
+        /* Keyframe Animations */
+        @keyframes pulsate-glow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 5px var(--primary-neon),
+                    0 0 10px var(--primary-neon),
+                    0 0 var(--glow-blur) var(--primary-neon),
+                    0 0 20px #fff,
+                    0 0 30px var(--primary-neon);
+            }
+            50% {
+                text-shadow: 
+                    0 0 8px var(--primary-neon),
+                    0 0 15px var(--primary-neon),
+                    0 0 calc(var(--glow-blur) + 5px) var(--primary-neon),
+                    0 0 25px #fff,
+                    0 0 38px var(--primary-neon);
+            }
+        }
+        
+        @keyframes spin-glow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(0);
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="particle-container" id="particle-container"></div>
+
+    <div class="fullscreen-container">
+        <div class="content-wrapper">
+            <h1 class="main-title">Happy Raksha Bandhan</h1>
+            
+            <img src="rakhi.gif" alt="Animated Rakhi" class="rakhi-gif">
+            
+            <p class="message">
+                To the one who has always been my protector, my confidant, and my best friend. This Rakhi is a symbol of my love and a promise to always cherish our bond.
+            </p>
+
+            <button class="audio-control" id="audio-control" aria-label="Play Music">
+                <span id="play-icon">▶</span>
+                <span id="pause-icon" style="display: none;">❚❚</span>
+            </button>
+        </div>
+    </div>
+    
+    <audio id="rakhi-audio" src="rakhi.mp3" loop></audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Audio Control ---
+            const audio = document.getElementById('rakhi-audio');
+            const audioControl = document.getElementById('audio-control');
+            const playIcon = document.getElementById('play-icon');
+            const pauseIcon = document.getElementById('pause-icon');
+            let isUserInteracted = false;
+
+            audioControl.addEventListener('click', () => {
+                if (!isUserInteracted) {
+                    isUserInteracted = true;
+                }
+                togglePlay();
+            });
+            
+            function togglePlay() {
+                if (audio.paused) {
+                    audio.play().catch(e => console.error("Audio play failed:", e));
+                    audioControl.classList.add('playing');
+                    playIcon.style.display = 'none';
+                    pauseIcon.style.display = 'inline';
+                } else {
+                    audio.pause();
+                    audioControl.classList.remove('playing');
+                    playIcon.style.display = 'inline';
+                    pauseIcon.style.display = 'none';
+                }
+            }
+
+            // --- Dynamic Particle Animation ---
+            const particleContainer = document.getElementById('particle-container');
+            const particleCount = 50; // Number of particles
+            const colors = ['#ff00ff', '#00ffff', '#39ff14', '#fdf498'];
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                const size = Math.random() * 4 + 1; // size between 1px and 5px
+                const xPos = Math.random() * 100; // random horizontal position
+                const delay = Math.random() * 20; // random start delay
+                const duration = Math.random() * 15 + 10; // random duration
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${xPos}vw`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.backgroundColor = color;
+                
+                // Add a glow effect to each particle
+                particle.style.boxShadow = `0 0 7px ${color}, 0 0 10px ${color}`;
+
+                particleContainer.appendChild(particle);
+            }
+        });
+    </script>
+
+</body>
+</html>
